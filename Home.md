@@ -4,5 +4,5 @@ Welcome to the odoo-ls wiki!
 
 - [Features](https://github.com/odoo/odoo-ls/wiki/page_1)
 - [How to use](https://github.com/odoo/odoo-ls/wiki/page_1)
-- [How to setup the code]()
+- [Build the project]()
 - [Implement a custom tool with the server]()
