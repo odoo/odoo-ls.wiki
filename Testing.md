@@ -19,3 +19,10 @@
 
 - `pytest test_odoo_requests.py` -- test the different OdooLS requests
 
+## VSCODE 
+Launch the relevant test in your configurations 
+
+![image](https://github.com/odoo/odoo-ls/assets/46999366/c4694d29-0005-4bb0-afb0-99d17e276fec)
+
+
+
