@@ -7,6 +7,7 @@ Now, follow the steps according to the IDE you are using/building.
 
 ## VsCode
 
+Run `npm install` in vscode directory
 See vscode [README](https://github.com/odoo/odoo-ls/tree/master/vscode) to build the package.
 
 ### Launch in debug mode
