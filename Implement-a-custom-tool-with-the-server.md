@@ -24,16 +24,12 @@ Alongside the classic LSP implementation, you have to send and be able to respon
   - "content": dict. Contains the keys:
     - "crashInfo": string. contains the traceback.
 
-### Odoo/getConfiguration
+### Odoo/getPythonPath
 
 - Server -> client
 - type: request
-- response format:
-  - "id": int. Id of the request (see LSP)
-  - "name": string. The name of the actual configuration
-  - "odooPath": string. Path to Odoo community main folder
-  - "addons": list[string]. List of all addon paths.
-  - "pythonPath": string. Path or command to launch to run python3 (for example: 'python3' or '/home/user/venv/my_env/bin/python3')
+- parameters: /
+- return: pythonPath: String
 
 ## Classic configuration
 
