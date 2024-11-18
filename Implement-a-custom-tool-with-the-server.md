@@ -8,7 +8,7 @@ The language server implements the [Language Server Protocol](https://microsoft.
 
 Alongside the classic LSP implementation, you have to send and be able to respond to some custom messages:
 
-### Odoo/loadingStatusUpdate
+### $Odoo/loadingStatusUpdate
 
 - Server -> client
 - type: notification
@@ -16,7 +16,7 @@ Alongside the classic LSP implementation, you have to send and be able to respon
   - "status": string. Values: 'start' or 'stop'.
 - description: indicates if the server is working or not. Useful to display a loading status
 
-### Odoo/displayCrashNotification
+### $Odoo/displayCrashNotification
 
 - Server -> client
 - type: notification
@@ -43,8 +43,18 @@ ConfigurationItem(
 ```
 Here is then the list of settings you have to provide to the server:
 
-- autoRefresh: string of one the following values: "onSave", "afterDelay", "off". Indicates when the server must refresh his internal database to integrate your recent changes.
+- autoRefresh: string of one the following values: "onSave", "afterDelay", "adaptive", "off". Indicates when the server must refresh his internal database to integrate your recent changes.
 
 - autoRefreshDelay: int. Define the delay the server has to wait before refreshing data after an update.
+
+- autocompletion/filterModelNames: bool: Define if the server should display or not autocompletion items of objects not in dependencies.
+
+- diagMissingImportLevel: string of one of the following values: "none", "only_odoo", "all".
+
+- configurations: list of configurations. Each configuration is an object that contains:
+    odooPath: string. Path to Odoo community
+    addons: list of string. Paths of addons.
+
+- selectedConfiguration: int. Index of the active configuration
 
 If you face any issue with your implementation, do not hesitate to open an [issue](https://github.com/odoo/odoo-ls/issues/new)
