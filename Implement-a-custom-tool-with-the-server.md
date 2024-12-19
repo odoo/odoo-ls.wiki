@@ -2,7 +2,9 @@ If you want to implement your own integration of the language server for an IDE 
 
 ## Prerequisites
 
-The language server implements the [Language Server Protocol](https://microsoft.github.io/language-server-protocol/), published by Microsoft. The following content will only show what is custom in this protocol. For any information about the protocol, you can read the [specifications](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/). To be precise or if you encounter an issue with the protocol, you should know that the server uses ~~[PyGLS](https://github.com/openlawlibrary/pygls) to implement the protocol.~~ a home-made implemention based on [lsp-types](https://docs.rs/lsp-types/latest/lsp_types/).
+The language server implements the [Language Server Protocol](https://microsoft.github.io/language-server-protocol/), published by Microsoft. The following content will only show what is custom in this protocol. For any information about the protocol, you can read the [specifications](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/). To be precise or if you encounter an issue with the protocol, you should know that the server uses 
+- Until 0.2.4: [PyGLS](https://github.com/openlawlibrary/pygls) to implement the protocol.
+- After: a home-made implemention based on [lsp-types](https://docs.rs/lsp-types/latest/lsp_types/).
 
 ## Specificities of the Odoo Language Server
 
