@@ -5,6 +5,12 @@
 
 Now, follow the steps according to the IDE you are using/building.
 
+## Server
+
+// TODO Rust installation
+Run `cargo build` to build the project in debug, and `cargo build -r` to build in release mode.
+If you want to launch the server from your command line, type `cargo run -- --use-tcp`. By adding the use-tcp argument, the server is available outside of an extension context (by default server is launched by vscode with stdio as input-ouput) 
+
 ## VsCode
 
 Run `npm install` in vscode directory
