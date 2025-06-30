@@ -96,16 +96,32 @@ The filesystem is filled with these files:
 [[config]]
 name = "base_setup"
 file_cache = false
+odoo_path = "./community"
 ```
 
 ### /home/user/community/odools.toml
 
 ```toml
-
+[[config]]
+python_path = "/path/to/python"
 ```
 
 ### /home/user/my_addons/odools.toml
 
 ```toml
+[[config]]
+name = "project A"
+extends = "base_setup"
+addons_paths = ["./project_a"]
 
+[[config]]
+name = "project B"
+extends = "base_setup"
+addons_paths = ["./project_b"]
 ```
+
+With this setup, when you open a directory like 'custom_project', you can choose between 'profile A' and 'profile B'. You don't have to open community folder anymore to get language server features.
+
+# Automatic Versionning
+
+#TODO
