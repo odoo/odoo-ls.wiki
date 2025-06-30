@@ -26,12 +26,15 @@ Alongside the classic LSP implementation, you have to send and be able to respon
   - "content": dict. Contains the keys:
     - "crashInfo": string. contains the traceback.
 
-### Odoo/getPythonPath
+### $Odoo/setConfiguration
 
 - Server -> client
-- type: request
-- parameters: /
-- return: pythonPath: String
+- type: notification
+- parameters:
+  - dict.
+    - Key: Config Profile name
+    - Value: HTML representation of the config profile to be displayed by the client.
+
 
 ## Classic configuration
 
