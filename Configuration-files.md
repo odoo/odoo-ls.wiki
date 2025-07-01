@@ -27,6 +27,8 @@ or even use dynamic paths:
 ```toml
 addons_paths = ["${workspaceFolder}"]
 ```
+**Important:** Having multiple workspace folders with the same name is not allowed, and the server will refuse to start in this case. Make sure your workspace folders have unique names through your client  
+
 In this file, you can setup any setting of OdooLS.
 Here is a list of valid values:
 
