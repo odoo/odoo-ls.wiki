@@ -37,6 +37,12 @@ Alongside the classic LSP implementation, you have to send and be able to respon
   - "configFile": array
     - element: each element is a serialization of the config, refer to the config wiki page
 
+### $Odoo/restartNeeded
+
+- Server -> Client
+- type: notification
+- description: Server request to initialize a restart sequence from the client side.
+
 
 ## Classic configuration
 
