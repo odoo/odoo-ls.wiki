@@ -31,9 +31,11 @@ Alongside the classic LSP implementation, you have to send and be able to respon
 - Server -> client
 - type: notification
 - parameters:
-  - dict.
+  - "html": dict. containing HTML representation of each profile
     - Key: Config Profile name
     - Value: HTML representation of the config profile to be displayed by the client.
+  - "configFile": array
+    - element: each element is a serialization of the config, refer to the config wiki page
 
 
 ## Classic configuration
