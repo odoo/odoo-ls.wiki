@@ -8,7 +8,7 @@ That's right! OdooLS can now work without any configuration files. By default, w
 # Basic configuration file
 
 The first option has of course some limitations: what if you only open an addons directory? Or if you want to change python environment?
-If the default behaviour do not fit your needs, you can create a configuration file, named `odools.toml` in your filesystem. Let's create it at the root folder of your current workspace for now. We will discuss about configuration files location later (insert link)
+If the default behaviour do not fit your needs, you can create a configuration file, named `odools.toml` in your filesystem. Let's create it at the root folder of your current workspace for now. We will discuss about configuration files location [later](https://github.com/odoo/odoo-ls/wiki/Configuration-files/_edit#configuration-files-priority)
 The content of the configuration file is following the [TOML](https://toml.io/) syntax.
 Here is a valid content of a configuration file:
 
@@ -42,11 +42,11 @@ Here is a list of valid values:
 | `python_path`              | `string` (optional)                                           | Path to the Python interpreter                                                                                | —              |
 | `additional_stubs`        | `array of string`                                             | Additional stub directories                                                                                   | —              |
 | `additional_stubs_merge`  | `"merge"` \| `"override"`                                     | How to combine `additional_stubs` with parent profile                                                         | `"merge"`      |
-| `refresh_mode`            | `"onSave"` \| `"adaptive"` \| `"off"`                         | When to refresh the server data                                                                               | `"adaptive"`   |
+| `refresh_mode`            | `"onSave"` \| `"adaptive"` \| `"off"`                         | When to refresh the server data: <ul><li>onSave: when a file is saved</li><li>adaptive: depending of the cost of a rebuild, it could be instantly or delayed until a period of inactivity (see auto_refresh_delay)</li><li>off: never rebuild</li></ul>                                                                                | `"adaptive"`   |
 | `file_cache`              | `bool`                                                        | Enable file caching for workspace files                                                                       | `true`         |
 | `diag_missing_imports`    | `"all"` \| `"only_odoo"` \| `"none"`                          | Diagnostics for missing imports                                                                               | `"all"`        |
 | `ac_filter_model_names`   | `bool`                                                        | Only show model names from module dependencies in autocompletion                                              | `true`         |
-| `auto_save_delay`         | `integer` (min: 1000, max: 15000)                              | Delay in ms before refreshing after an update (values outside this range will be clamped)                    | `1000`         |
+| `auto_refresh_delay`         | `integer` (min: 1000, max: 15000)                              | Delay in ms before refreshing after an update (values outside this range will be clamped)                    | `1000`         |
 | `add_workspace_addon_path`| `bool`                                                        | Add the workspace folder as an addon path if it looks like one and you specified other addons paths          | `false`        |
 
 When setting paths, you can use dynamic variables too: ${userHome}, ${workspaceFolder} or more specifically ${workspaceFolder:FOLDERNAME}
@@ -82,7 +82,6 @@ The filesystem is filled with these files:
 📁home/user/
 ├── 📄odools.toml
 ├── 📁community/
-│   ├── 📄odools.toml
 │   └── 📁other_odoo_files
 └── 📁my_addons/
     ├── 📄odools.toml
@@ -101,13 +100,6 @@ file_cache = false
 odoo_path = "./community"
 ```
 
-### /home/user/community/odools.toml
-
-```toml
-[[config]]
-python_path = "/path/to/python"
-```
-
 ### /home/user/my_addons/odools.toml
 
 ```toml
@@ -122,8 +114,63 @@ extends = "base_setup"
 addons_paths = ["./project_b"]
 ```
 
-With this setup, when you open a directory like 'custom_project', you can choose between 'profile A' and 'profile B'. You don't have to open community folder anymore to get language server features.
+With this setup, when you open a directory like 'project_a', you can choose between 'profile A' and 'profile B'. You don't have to open community folder anymore to get language server features.
+
+However it means you have to select the right profile matching your current workspace (project_a or _b). We can even automatize that with this configuration:
+
+```toml
+[[config]]
+name = "Current project"
+extends = "base_setup"
+addons_paths = ["${workspaceFolder}"]
+```
+
+With this file, each time you'll open a directory under my_addons, it will be loaded as an addon path of your odoo community, regardless its name !
 
 # Automatic Versionning
 
-#TODO
+Let's go a little bit further now. Let's imagine you are working with different odoo versions, and you want to automatically detect them.
+
+Here is a new filesystem example:
+
+
+```
+📁home/user/
+├── 📄odools.toml
+├── 📁community/
+|   ├── 📁17.0
+│   └── 📁18.0
+└── 📁my_addons/
+    ├── 📄odools.toml
+    ├── 📁project_a
+    |   ├── 📁17.0
+    |   └── 📁18.0
+    └── 📁project_b
+        └── 📁18.0
+```
+
+Here, when we open project_a directory, we want it to load the directory as an addon of odoo 17, but odoo 18 for the project_b
+
+There is two ways to achieve that. First, if the version is a directory name, we can set the special variable '$version' and use it in paths:
+
+### /home/user/odools.toml
+
+```toml
+[[config]]
+name = "base_setup"
+file_cache = false
+"$version" = 18.0
+odoo_path = "./community/${version}"
+```
+
+### /home/user/my_addons/odools.toml
+
+```toml
+[[config]]
+name = "Current project"
+extends = "base_setup"
+"$version" = ${workspaceFolder}/${detectVersion}
+addons_paths = ["${workspaceFolder}/${version}"]
+```
+
+then if you open 'project_a', you will have two available profiles: "Current Project (17.0)" and "Current Project (18.0)". Depending on your choice, the corresponding Odoo will be chosen.
