@@ -1,14 +1,14 @@
-OdooLS is using (since 0.8.0) configuration files to detect your odoo setup and use right configuration variables according to your needs. This allow us way more flexibility than settings.json files from VsCode, and make them valid for any EDI, so they are sharable too.
+OdooLS is using (since 0.8.0) configuration files to detect your odoo setup and use right configuration variables according to your needs. This allow us way more flexibility than settings.json files from VsCode, and make them valid for any IDE, so they are sharable too.
 We wanted something that can be highly customizable, but easy to use. So depending to your needs, you'll find here 3 ways to use OdooLS configuration files:
 
 # No configuration file
 
-That's right! OdooLS can now work without any configuration files. By default, when you open a workspace, it will try to search for an Odoo directory, and check if addons directories exists. If yes, an 'automatic' setup is used, using this odoo and these addons paths.
+That's right! OdooLS can now work without any configuration files. By default, when you open a workspace, it will try to search for an Odoo directory, and check if addons directories exist. If yes, an 'automatic' setup is used, using this odoo and these addons paths.
 
 # Basic configuration file
 
 The first option has of course some limitations: what if you only open an addons directory? Or if you want to change python environment?
-If the default behaviour do not fit your needs, you can create a configuration file, named `odools.toml` in your filesystem. Let's create it at the root folder of your current workspace for now. We will discuss about configuration files location [later](https://github.com/odoo/odoo-ls/wiki/Configuration-files/_edit#configuration-files-priority)
+If the default behaviour do not fit your needs, you can create a configuration file, named `odools.toml` in your filesystem. Let's create it at the root folder of your current workspace for now. We will discuss configuration file locations [later](https://github.com/odoo/odoo-ls/wiki/Configuration-files/_edit#configuration-files-priority)
 The content of the configuration file is following the [TOML](https://toml.io/) syntax.
 Here is a valid content of a configuration file:
 
@@ -67,7 +67,7 @@ But you can go further by using profiles:
 ## Using profiles
 
 When you write your configuration file, you can give a name to your set of variables. This will create a 'profile' that can be used in OdooLS.
-When opening your workspaces, if OdooLS find multiple profiles, you will be able to easily switch from one to another (see LINK on how to change your current profile according to your EDI)
+When opening your workspaces, if OdooLS find multiple profiles, you will be able to easily switch from one to another (see LINK on how to change your current profile according to your IDE)
 You can extend a profile too by using the keyword 'extends' followed by the name of a profile to indicate your are using this profile as a base for yours.
 
 ## A complete example
@@ -93,6 +93,7 @@ The filesystem is filled with these files:
 
 ### /home/user/odools.toml
 
+
 ```toml
 [[config]]
 name = "base_setup"
@@ -114,7 +115,7 @@ extends = "base_setup"
 addons_paths = ["./project_b"]
 ```
 
-With this setup, when you open a directory like 'project_a', you can choose between 'profile A' and 'profile B'. You don't have to open community folder anymore to get language server features.
+With this setup, when you open a directory like 'project_a', you can choose between the "project A" and "project B" profiles. You don't have to open the community folder anymore to get language server features.
 
 However it means you have to select the right profile matching your current workspace (project_a or _b). We can even automatize that with this configuration:
 
@@ -162,13 +163,16 @@ file_cache = false
 "$version" = 18.0
 odoo_path = "./community/${version}"
 ```
+> **Note:** The key `"$version"` is quoted because TOML keys containing special characters (like `$`) must be quoted. This is valid TOML syntax and allows the use of variable-like keys.
 
 ### /home/user/my_addons/odools.toml
 
 ```toml
 [[config]]
-name = "Current project"
-extends = "base_setup"
+"$version" = "${workspaceFolder}/${detectVersion}"
+# Note: The variable ${detectVersion} is a special placeholder that OdooLS will automatically resolve to the detected version number
+# based on the directory structure or naming conventions in your workspace.
+addons_paths = ["${workspaceFolder}/${version}"]
 "$version" = "${workspaceFolder}/${detectVersion}"
 addons_paths = ["${workspaceFolder}/${version}"]
 ```
