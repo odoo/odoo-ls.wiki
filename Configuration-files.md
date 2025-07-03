@@ -169,7 +169,7 @@ odoo_path = "./community/${version}"
 [[config]]
 name = "Current project"
 extends = "base_setup"
-"$version" = ${workspaceFolder}/${detectVersion}
+"$version" = "${workspaceFolder}/${detectVersion}"
 addons_paths = ["${workspaceFolder}/${version}"]
 ```
 
