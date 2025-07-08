@@ -3,7 +3,7 @@ We wanted something that can be highly customizable, but easy to use. So dependi
 
 # No configuration file
 
-That's right! OdooLS can now work without any configuration files. By default, when you open a workspace, it will try to search for an Odoo directory, and check if addons directories exist. If yes, an 'automatic' setup is used, using this odoo and these addons paths.
+That's right! OdooLS can now work without any configuration files. By default, when you open a workspace, it will try to search for an Odoo directory, and check if addons directories exist at root workspace folder. If yes, a 'default' setup is used, using this odoo and these addons paths.
 
 # Basic configuration file
 
@@ -19,6 +19,7 @@ odoo_path = "/home/odoo/community"
 ```
 
 This configuration file, if found at the root of your workspace, will indicate to OdooLS that it should use the Odoo sources located at `/home/odoo/community`, even if another odoo is opened in vscode.
+
 We can add addons paths too:
 ```toml
 addons_paths = ["/home/odoo/enterprise"]
@@ -34,12 +35,12 @@ Here is a list of valid values:
 
 | Key                         | Type / Values                                                  | Description                                                                                                   | Default        |
 |-----------------------------|----------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------|----------------|
-| `name`                      | `string`                                                      | Name of the configuration profile                                                                             | `"root"`       |
+| `name`                      | `string`                                                      | Name of the configuration profile                                                                             | `"default"`       |
 | `extends`                   | `string` (optional)                                           | Name of another profile in the same file to extend from                                                       | —              |
 | `odoo_path`                 | `string` (optional)                                           | Path to the Odoo source code                                                                                  | —              |
 | `addons_paths`             | `array of string`                                             | List of addon directories to include                                                                          | —              |
 | `addons_merge`             | `"merge"` \| `"override"`                                     | How to combine `addons_paths` with parent profile                                                             | `"merge"`      |
-| `python_path`              | `string` (optional)                                           | Path to the Python interpreter                                                                                | —              |
+| `python_path`              | `string` (optional)                                           | Path to the Python interpreter                                                                                | `"python3"`              |
 | `additional_stubs`        | `array of string`                                             | Additional stub directories                                                                                   | —              |
 | `additional_stubs_merge`  | `"merge"` \| `"override"`                                     | How to combine `additional_stubs` with parent profile                                                         | `"merge"`      |
 | `refresh_mode`            | `"onSave"` \| `"adaptive"` \| `"off"`                         | When to refresh the server data: <ul><li>onSave: when a file is saved</li><li>adaptive: depending of the cost of a rebuild, it could be instantly or delayed until a period of inactivity (see auto_refresh_delay)</li><li>off: never rebuild</li></ul>                                                                                | `"adaptive"`   |
@@ -172,8 +173,6 @@ odoo_path = "./community/${version}"
 "$version" = "${workspaceFolder}/${detectVersion}"
 # Note: The variable ${detectVersion} is a special placeholder that OdooLS will automatically resolve to the detected version number
 # based on the directory structure or naming conventions in your workspace.
-addons_paths = ["${workspaceFolder}/${version}"]
-"$version" = "${workspaceFolder}/${detectVersion}"
 addons_paths = ["${workspaceFolder}/${version}"]
 ```
 
