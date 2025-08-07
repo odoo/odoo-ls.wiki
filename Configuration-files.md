@@ -129,12 +129,12 @@ addons_paths = ["${workspaceFolder}"]
 
 With this file, each time you'll open a directory under my_addons, it will be loaded as an addon path of your odoo community, regardless its name !
 
-# Automatic Versionning
+# Automatic Versioning
 
+## Version splitting
 Let's go a little bit further now. Let's imagine you are working with different odoo versions, and you want to automatically detect them.
 
 Here is a new filesystem example:
-
 
 ```
 📁home/user/
@@ -170,10 +170,62 @@ odoo_path = "./community/${version}"
 
 ```toml
 [[config]]
-"$version" = "${workspaceFolder}/${detectVersion}"
-# Note: The variable ${detectVersion} is a special placeholder that OdooLS will automatically resolve to the detected version number
+"$version" = "${workspaceFolder}/${splitVersion}"
+# Note: The variable ${splitVersion} is a special placeholder that OdooLS will automatically resolve to the detected version number
 # based on the directory structure or naming conventions in your workspace.
 addons_paths = ["${workspaceFolder}/${version}"]
 ```
 
-then if you open 'project_a', you will have two available profiles: "Current Project (17.0)" and "Current Project (18.0)". Depending on your choice, the corresponding Odoo will be chosen.
+then if you open 'project_a', you will have two available profiles: "Current Project-17.0" and "Current Project-18.0". Depending on your choice, the corresponding Odoo will be chosen.
+
+## Version Detection and Base path variable
+We also provide the `$base` variable, which you can use later to avoid repeating the same path prefix. In addition to that it supports adding a token `${detectVersion}` at the end of it to detect the version from the current path.  
+Furthermore, it works by comparing the workspace folder full path, it should correspond with the prefix of `$base`, and then the first component after the match is used as the version, which you can use later in the config to allow you to open the workspace folder at multiple levels and get the same behavior.
+
+Example: 
+
+Filesystem:
+```
+📁home/user/
+├── 📄odools.toml
+├── 📁 17.0/
+|   ├── 📁odoo
+│   └── 📁enterprise
+├── 📁 18.0/
+|   ├── 📁odoo
+│   └── 📁enterprise
+└── 📁my_addons/
+    ├── 📄odools.toml
+    ├── 📁project_a
+    |   ├── 📁17.0
+    |   └── 📁18.0
+    └── 📁project_b
+        └── 📁18.0
+```
+Config: 
+
+
+### /home/user/odools.toml
+
+```toml
+[[config]]
+name = "default"
+file_cache = false
+"$base" = "/home/user/${detectVersion}"
+odoo_path = "${base}/odoo"
+addons_paths = [
+"${base}/enterprise",
+"/home/user/my_addons/project_a/${version}",
+]
+```
+
+In this case, you can open the workspace folder at `/home/user/17.0/**` or `/home/user/18.0/**` and it should work as you expect, it should find `odoo`, `entreprise` and `project_a` using our handy `base` and `version` variables.
+
+Having both the version splitting and version detection ensure OdooLS satisfies the most common file structures and should make you need the least number of configuration files possible. 
+**Note: Version splitting and version detection cannot be combined as the behaviors are contradictory, in this case version splitting will take the precedence**
+
+# Extra config file
+
+We provide the option to set an extra config file that is at another path. You can do that by passing `--config_path` to the server if you are running it manually. Or from the extension setting in the VSCode client using the setting `"Odoo.serverConfigPath"` through the settings file or the user interface
+
+
