@@ -1,8 +1,8 @@
-Welcome to the odoo-ls wiki!
+Welcome to the OdooLS wiki!
 
-# Summary
+This repository (and wiki) will give you some help about OdooLS itself.
+If you want more information about the integration in your IDE, please reach the related wiki:
 
-- [How to use](https://github.com/odoo/odoo-ls/wiki/How-to-use)
-- [Build the project](https://github.com/odoo/odoo-ls/wiki/Build-the-project)
-- [Implement a custom tool with the server](https://github.com/odoo/odoo-ls/wiki/Implement-a-custom-tool-with-the-server)
-- [Test the Language Server](https://github.com/odoo/odoo-ls/wiki/Testing)
+- [VsCode](https://github.com/odoo/odoo-ls-vscode/wiki)
+- [PyCharm](https://github.com/odoo/odoo-ls-pycharm/wiki)
+- [NeoVim](https://github.com/odoo/odoo-ls-neovim)
