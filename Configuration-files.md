@@ -30,6 +30,12 @@ addons_paths = ["${workspaceFolder}"]
 ```
 **Important:** Having multiple workspace folders with the same name is not allowed, and the server will refuse to start in this case. Make sure your workspace folders have unique names through your client  
 
+## Auto detection of Odoo and Addons paths
+
+- OdooLS attempts to auto detect the Odoo path from one of your workspace folders, provided that `odoo_path` is not set in your configuration.
+- For Addons paths, this is also the case if `addons_paths`. However, if `addons_paths` to any value, even if `[]`, OdooLS does not try to auto detect. To ensure the auto detection of the addon paths from workspace folder, you can add `$autoDetectAddons` to your list of `addons_paths. Example:
+`addons_paths = ["/path/to/addons/path", ..., "$autoDetectAddons"].
+
 In this file, you can setup any setting of OdooLS.
 Here is a list of valid values:
 
@@ -48,7 +54,7 @@ Here is a list of valid values:
 | `diag_missing_imports`    | `"all"` \| `"only_odoo"` \| `"none"`                          | Diagnostics for missing imports                                                                               | `"all"`        |
 | `ac_filter_model_names`   | `bool`                                                        | Only show model names from module dependencies in autocompletion                                              | `true`         |
 | `auto_refresh_delay`         | `integer` (min: 1000, max: 15000)                              | Delay in ms before refreshing after an update (values outside this range will be clamped)                    | `1000`         |
-| `add_workspace_addon_path`| `bool`                                                        | Add the workspace folder as an addon path if it looks like one and you specified other addons paths          | `false`        |
+
 
 When setting paths, you can use dynamic variables too: ${userHome}, ${workspaceFolder} or more specifically ${workspaceFolder:FOLDERNAME}
 
