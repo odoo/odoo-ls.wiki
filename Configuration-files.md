@@ -36,7 +36,7 @@ addons_paths = ["${workspaceFolder}"]
 - For Addons paths, this is also the case if `addons_paths`. However, if `addons_paths` to any value, even if `[]`, OdooLS does not try to auto detect. To ensure the auto detection of the addon paths from workspace folder, you can add `$autoDetectAddons` to your list of `addons_paths`. Example:
 `addons_paths = ["/path/to/addons/path", ..., "$autoDetectAddons"]`.
 
-In this file, you can setup any setting of OdooLS.
+In the `odools.toml` file, you can setup any setting of OdooLS.
 Here is a list of valid values:
 
 | Key                         | Type / Values                                                  | Description                                                                                                   | Default        |
